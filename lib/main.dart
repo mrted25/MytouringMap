@@ -1546,7 +1546,7 @@ destinationLng:
     if (_activeTouringId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Buat atau join touring terlebih dahulu.'),
+          content: Text(_t('Buat atau join touring terlebih dahulu.')),
         ),
       );
       return;
@@ -1639,7 +1639,7 @@ await WakelockPlus.enable();
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Batal'),
+            child: Text(_t('Batal')),
           ),
           ElevatedButton.icon(
             onPressed: () => Navigator.pop(context, true),
@@ -1737,7 +1737,7 @@ await WakelockPlus.enable();
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Batal'),
+              child: Text(_t('Batal')),
             ),
             ElevatedButton(
               onPressed: () => Navigator.pop(context, true),
@@ -2193,19 +2193,19 @@ await WakelockPlus.enable();
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: const Text('Buat Touring'),
+          title: Text(_t('Buat Touring')),
           content: TextField(
             controller: nameController,
-            decoration: const InputDecoration(
-              labelText: 'Nama Touring',
-              hintText: 'Contoh: Touring Bogor',
+            decoration: InputDecoration(
+              labelText: _t('Nama Touring'),
+              hintText: _t('Contoh: Touring Bogor'),
               border: OutlineInputBorder(),
             ),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Batal'),
+              child: Text(_t('Batal')),
             ),
             ElevatedButton(
               onPressed: () async {
@@ -2215,7 +2215,7 @@ await WakelockPlus.enable();
                 Navigator.pop(context);
                 await _createTouring(name);
               },
-              child: const Text('Buat'),
+              child: Text(_t('Buat')),
             ),
           ],
         );
@@ -2310,7 +2310,7 @@ final code = result['code']!;
       barrierDismissible: false,
       builder: (context) {
         return AlertDialog(
-          title: const Text('Touring Berhasil Dibuat'),
+          title: Text(_t('Touring Berhasil Dibuat')),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -2322,7 +2322,7 @@ final code = result['code']!;
                 ),
               ),
               const SizedBox(height: 20),
-              const Text('Kode Touring'),
+              Text(_t('Kode Touring')),
               const SizedBox(height: 8),
               SelectableText(
                 code,
@@ -2333,8 +2333,8 @@ final code = result['code']!;
                 ),
               ),
               const SizedBox(height: 15),
-              const Text(
-                'Bagikan kode ini kepada anggota touring.',
+              Text(
+                _t('Bagikan kode ini kepada anggota touring.'),
                 textAlign: TextAlign.center,
               ),
             ],
@@ -2345,7 +2345,7 @@ final code = result['code']!;
                 await Clipboard.setData(ClipboardData(text: code));
                 if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Kode berhasil disalin.')),
+                    SnackBar(content: Text(_t('Kode berhasil disalin.'))),
                   );
                 }
               },
@@ -2377,7 +2377,7 @@ final code = result['code']!;
         return StatefulBuilder(
           builder: (context, setDialogState) {
             return AlertDialog(
-              title: const Text('Join Touring'),
+              title: Text(_t('Join Touring')),
               content: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -2385,8 +2385,8 @@ final code = result['code']!;
                     TextField(
                       controller: codeController,
                       textCapitalization: TextCapitalization.characters,
-                      decoration: const InputDecoration(
-                        labelText: 'Kode Touring',
+                      decoration: InputDecoration(
+                        labelText: _t('Kode Touring'),
                         hintText: 'Contoh: A7K9P2',
                         border: OutlineInputBorder(),
                         prefixIcon: Icon(Icons.confirmation_number),
@@ -2395,9 +2395,9 @@ final code = result['code']!;
                     const SizedBox(height: 15),
                     TextField(
                       controller: nameController,
-                      decoration: const InputDecoration(
-                        labelText: 'Nama Anggota',
-                        hintText: 'Masukkan nama',
+                      decoration: InputDecoration(
+                        labelText: _t('Nama Anggota'),
+                        hintText: _t('Masukkan nama'),
                         border: OutlineInputBorder(),
                         prefixIcon: Icon(Icons.person),
                       ),
@@ -2405,8 +2405,8 @@ final code = result['code']!;
                     const SizedBox(height: 15),
                     DropdownButtonFormField(
                       value: selectedVehicle,
-                      decoration: const InputDecoration(
-                        labelText: 'Jenis Kendaraan',
+                      decoration: InputDecoration(
+                        labelText: _t('Jenis Kendaraan'),
                         border: OutlineInputBorder(),
                       ),
                       items: const [
@@ -2433,7 +2433,7 @@ final code = result['code']!;
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Batal'),
+                  child: Text(_t('Batal')),
                 ),
                 ElevatedButton.icon(
                   onPressed: () async {
@@ -2442,8 +2442,8 @@ final code = result['code']!;
 
                     if (code.isEmpty || name.isEmpty) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Kode dan nama harus diisi.'),
+                        SnackBar(
+                          content: Text(_t('Kode dan nama harus diisi.')),
                         ),
                       );
                       return;
@@ -2458,7 +2458,7 @@ final code = result['code']!;
                     );
                   },
                   icon: const Icon(Icons.login),
-                  label: const Text('Join'),
+                  label: Text(_t('Join Touring')),
                 ),
               ],
             );
@@ -2885,7 +2885,7 @@ void _subscribeToTouringRoute(String touringId) {
                       const Icon(Icons.groups),
                       const SizedBox(width: 10),
                       Text(
-                        'Anggota Touring ($total)',
+                        '${_t('Anggota Touring')} ($total)',
                         style: const TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
@@ -2907,7 +2907,7 @@ void _subscribeToTouringRoute(String touringId) {
                             color: Colors.grey[600],
                           ),
                           const SizedBox(height: 15),
-                          const Text('Belum Join Touring'),
+                          Text(_t('Belum Join Touring')),
                           const SizedBox(height: 10),
                           ElevatedButton.icon(
                             onPressed: () {
@@ -2915,7 +2915,7 @@ void _subscribeToTouringRoute(String touringId) {
                               _showJoinTouringDialog();
                             },
                             icon: const Icon(Icons.login),
-                            label: const Text('Join Touring'),
+                            label: Text(_t('Join Touring')),
                           ),
                         ],
                       ),
@@ -2942,7 +2942,7 @@ void _subscribeToTouringRoute(String touringId) {
                                     ),
                                     onPressed: _finishTouring,
                                     icon: const Icon(Icons.flag),
-                                    label: const Text('Selesaikan Touring'),
+                                    label: Text(_t('Selesaikan Touring')),
                                   ),
                                 )
                               : SizedBox(
@@ -2956,7 +2956,7 @@ void _subscribeToTouringRoute(String touringId) {
                                     ),
                                     onPressed: _leaveTouring,
                                     icon: const Icon(Icons.logout),
-                                    label: const Text('Keluar dari Touring'),
+                                    label: Text(_t('Keluar dari Touring')),
                                   ),
                                 ),
                         ),
@@ -2967,21 +2967,21 @@ void _subscribeToTouringRoute(String touringId) {
                             child: Icon(Icons.person, color: Colors.white),
                           ),
                           title: Text(
-                            '$_myName (Saya)',
+                            '$_myName (${_t('Saya')})',
                             style: const TextStyle(fontWeight: FontWeight.bold),
                           ),
                           subtitle: Text(
                             '$_myVehicleType • ${_isTouring ? 'Riding' : 'Joined'}',
                           ),
                           trailing: _isCaptain
-                              ? const Chip(label: Text('CAPTAIN'))
+                              ? Chip(label: Text(_t('CAPTAIN')))
                               : null,
                         ),
                         const Divider(),
                         if (_groupMembers.isEmpty)
                           const Padding(
                             padding: EdgeInsets.all(30),
-                            child: Center(child: Text('Belum ada anggota lain.')),
+                            child: Center(child: Text(_t('Belum ada anggota lain.'))),
                           )
                         else
                           ..._groupMembers.map(
@@ -2996,7 +2996,7 @@ void _subscribeToTouringRoute(String touringId) {
                                 ),
                                 title: Text(member.name),
                                 subtitle: Text(
-  '${member.vehicleType} • ${member.status}',
+  '${_t(member.vehicleType)} • ${_t(member.status)}',
 ),
                                 trailing: Transform.rotate(
                                   angle: member.heading * math.pi / 180,
@@ -3289,7 +3289,27 @@ onAudioSubscribeStateChanged: (
       'Buat Touring': 'Create Tour',
       'Atur Rute': 'Set Route',
       'Join Touring': 'Join Tour',
+      'Nama Touring': 'Tour Name',
+      'Contoh: Touring Bogor': 'Example: Bogor Tour',
+      'Buat': 'Create',
+      'Join': 'Join',
+      'Nama Anggota': 'Member Name',
+      'Masukkan nama': 'Enter name',
+      'Jenis Kendaraan': 'Vehicle Type',
+      'Kode Anggota': 'Member Code',
+      'Kode dan nama harus diisi.': 'Tour code and name are required.',
+      'Bagikan kode ini kepada anggota touring.': 'Share this code with tour members.',
+      'Kode berhasil disalin.': 'Tour code copied successfully.',
+      'Kode Touring': 'Tour Code',
       'Anggota': 'Members',
+      'Anggota Touring': 'Tour Members',
+      'Belum Join Touring': 'Not Joined to a Tour',
+      'Selesaikan Touring': 'Finish Tour',
+      'Keluar dari Touring': 'Leave Tour',
+      'Saya': 'Me',
+      'CAPTAIN': 'CAPTAIN',
+      'Joined': 'Joined',
+      'Riding': 'Riding',
       'Ganti Kendaraan': 'Change Vehicle',
       'Pengaturan Audio': 'Audio Settings',
       'Volume Mikrofon': 'Microphone Volume',
@@ -3306,6 +3326,15 @@ onAudioSubscribeStateChanged: (
       'Map Style': 'Map Style',
       'Refresh GPS': 'Refresh GPS',
       'Refresh Microphone': 'Refresh Microphone',
+      'GPS belum aktif': 'GPS is not active',
+      'GPS mati': 'GPS is turned off',
+      'Izin GPS ditolak': 'GPS permission denied',
+      'GPS aktif': 'GPS is active',
+      'GPS error': 'GPS error',
+      'Menghubungkan GPS...': 'Connecting to GPS...',
+      'Menghubungkan Microphone...': 'Connecting microphone...',
+      'Microphone Aktif': 'Microphone Active',
+      'Microphone Tidak Aktif': 'Microphone Inactive',
       'BICARA': 'TALK',
       'Matikan Intercom': 'Turn Intercom Off',
       'Aktifkan Intercom': 'Turn Intercom On',
@@ -3320,6 +3349,10 @@ onAudioSubscribeStateChanged: (
       'Lanjutkan Touring': 'Resume Tour',
       'Touring Sebelumnya Ditemukan': 'Previous Tour Found',
       'Data touring masih tersimpan di perangkat ini.': 'Tour data is still saved on this device.',
+      'Buat atau join touring terlebih dahulu.': 'Create or join a tour first.',
+      'Masuk ke grup touring dan tunggu audio terhubung terlebih dahulu.': 'Join a tour group and wait for the audio connection before using Intercom.',
+      'Intercom aktif: mikrofon terbuka.': 'Intercom is on: microphone is open.',
+      'Intercom nonaktif: kembali ke mode PTT.': 'Intercom is off: returned to PTT mode.',
       'Lokasi GPS belum tersedia.': 'GPS location is not available.',
       'Titik kumpul belum ditentukan.': 'Meeting point has not been set.',
       'Touring dimulai': 'Tour started',
@@ -3726,7 +3759,7 @@ if (mounted) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Masuk ke grup touring dan tunggu audio terhubung terlebih dahulu.'),
+            content: Text(_t('Masuk ke grup touring dan tunggu audio terhubung terlebih dahulu.')),
           ),
         );
       }
@@ -3747,8 +3780,8 @@ if (mounted) {
         SnackBar(
           content: Text(
             enableIntercom
-                ? 'Intercom aktif: mikrofon terbuka.'
-                : 'Intercom nonaktif: kembali ke mode PTT.',
+                ? _t('Intercom aktif: mikrofon terbuka.')
+                : _t('Intercom nonaktif: kembali ke mode PTT.'),
           ),
           duration: const Duration(seconds: 2),
         ),
@@ -4108,7 +4141,7 @@ if (_displayMarkerPosition != null)
                         ),
                         const SizedBox(width: 5),
                         Text(
-                          _gpsStatus,
+                          _t(_gpsStatus),
                           style: const TextStyle(fontSize: 11),
                         ),
                         IconButton(
@@ -4138,10 +4171,10 @@ if (_displayMarkerPosition != null)
                         const SizedBox(width: 4),
                         Text(
   _microphoneConnecting
-      ? 'Menghubungkan Microphone...'
+      ? _t('Menghubungkan Microphone...')
       : _microphoneEnabled
-          ? 'Microphone Aktif'
-          : 'Microphone Tidak Aktif',
+          ? _t('Microphone Aktif')
+          : _t('Microphone Tidak Aktif'),
   style: TextStyle(
     fontSize: 11,
     color: _microphoneConnecting
