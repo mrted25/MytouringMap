@@ -435,6 +435,8 @@ bool _isTestPttTalking = false;
 // Volume audio Agora (0-100), disimpan di perangkat masing-masing.
 static const String _prefMicVolume = 'agora_mic_volume';
 static const String _prefSpeakerVolume = 'agora_speaker_volume';
+static const String _prefLanguage = 'app_language';
+String _language = 'id';
 int _micVolume = 100;
 int _speakerVolume = 100;
 
@@ -2025,7 +2027,7 @@ await WakelockPlus.enable();
                         : 'Belum ditentukan',
                   ),
                   trailing: IconButton(
-                    tooltip: 'Cari tempat',
+                    tooltip: _t('Cari tempat'),
                     icon: const Icon(Icons.search),
                     onPressed: () {
                       Navigator.pop(context);
@@ -2059,7 +2061,7 @@ await WakelockPlus.enable();
                         : 'Belum ditentukan',
                   ),
                   trailing: IconButton(
-                    tooltip: 'Cari tempat',
+                    tooltip: _t('Cari tempat'),
                     icon: const Icon(Icons.search),
                     onPressed: () {
                       Navigator.pop(context);
@@ -3276,14 +3278,93 @@ onAudioSubscribeStateChanged: (
   // PENGATURAN VOLUME AUDIO
   // ==========================================================
 
+  // ==========================================================
+  // BAHASA APLIKASI (ID / EN)
+  // ==========================================================
+
+  String _t(String id) {
+    if (_language == 'id') return id;
+    const en = <String, String>{
+      'Touring Map': 'Touring Map',
+      'Buat Touring': 'Create Tour',
+      'Atur Rute': 'Set Route',
+      'Join Touring': 'Join Tour',
+      'Anggota': 'Members',
+      'Ganti Kendaraan': 'Change Vehicle',
+      'Pengaturan Audio': 'Audio Settings',
+      'Volume Mikrofon': 'Microphone Volume',
+      'Volume Speaker': 'Speaker Volume',
+      'Pengaturan disimpan otomatis di HP ini.': 'Settings are saved automatically on this device.',
+      'Selesai': 'Done',
+      'Bahasa / Language': 'Language',
+      'Bahasa Indonesia': 'Indonesian',
+      'English': 'English',
+      'PTT': 'PTT',
+      'START TOURING': 'START TOUR',
+      'STOP TOURING': 'STOP TOUR',
+      'Cari tempat': 'Search places',
+      'Map Style': 'Map Style',
+      'Refresh GPS': 'Refresh GPS',
+      'Refresh Microphone': 'Refresh Microphone',
+      'BICARA': 'TALK',
+      'Matikan Intercom': 'Turn Intercom Off',
+      'Aktifkan Intercom': 'Turn Intercom On',
+      'Mulai Touring': 'Start Tour',
+      'Hentikan Touring': 'Stop Tour',
+      'Selesaikan Touring?': 'Finish Tour?',
+      'Selesaikan': 'Finish',
+      'Batal': 'Cancel',
+      'Keluar': 'Exit',
+      'Keluar dari Touring?': 'Leave Tour?',
+      'Keluar dari Sesi': 'Leave Session',
+      'Lanjutkan Touring': 'Resume Tour',
+      'Touring Sebelumnya Ditemukan': 'Previous Tour Found',
+      'Data touring masih tersimpan di perangkat ini.': 'Tour data is still saved on this device.',
+      'Lokasi GPS belum tersedia.': 'GPS location is not available.',
+      'Titik kumpul belum ditentukan.': 'Meeting point has not been set.',
+      'Touring dimulai': 'Tour started',
+      'Touring dihentikan sementara': 'Tour paused',
+      'Touring telah diselesaikan.': 'Tour has been completed.',
+      'Anda telah keluar dari touring.': 'You have left the tour.',
+      'Belum Join Touring': 'Not Joined to a Tour',
+      'Belum ada anggota lain.': 'There are no other members yet.',
+      'Kode Touring': 'Tour Code',
+      'Kode dan nama harus diisi.': 'Code and name are required.',
+      'Kode touring tidak ditemukan.': 'Tour code not found.',
+      'Touring ini sudah selesai.': 'This tour has already ended.',
+      'Touring Berhasil Dibuat': 'Tour Created Successfully',
+      'Berhasil join': 'Successfully joined',
+      'Copy': 'Copy',
+      'OK': 'OK',
+      'Motor': 'Motorcycle',
+      'Mobil': 'Car',
+      'Sepeda': 'Bicycle',
+      'SUV': 'SUV',
+      'Truck': 'Truck',
+      'Van': 'Van',
+      'Taxi': 'Taxi',
+      'Scooter': 'Scooter',
+    };
+    return en[id] ?? id;
+  }
+
+  Future _setAppLanguage(String language) async {
+    if (language != 'id' && language != 'en') return;
+    if (mounted) setState(() => _language = language);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_prefLanguage, language);
+  }
+
   Future _loadAudioSettings() async {
     try {
       final prefs = await SharedPreferences.getInstance();
       final mic = prefs.getInt(_prefMicVolume) ?? 100;
       final speaker = prefs.getInt(_prefSpeakerVolume) ?? 100;
+      final language = prefs.getString(_prefLanguage) ?? 'id';
 
       if (!mounted) return;
       setState(() {
+        _language = language == 'en' ? 'en' : 'id';
         _micVolume = mic.clamp(0, 100).toInt();
         _speakerVolume = speaker.clamp(0, 100).toInt();
       });
@@ -3345,11 +3426,11 @@ onAudioSubscribeStateChanged: (
         return StatefulBuilder(
           builder: (context, setDialogState) {
             return AlertDialog(
-              title: const Row(
+              title: Row(
                 children: [
-                  Icon(Icons.tune),
-                  SizedBox(width: 10),
-                  Text('Pengaturan Audio'),
+                  const Icon(Icons.tune),
+                  const SizedBox(width: 10),
+                  Text(_t('Pengaturan Audio')),
                 ],
               ),
               content: Column(
@@ -3357,9 +3438,29 @@ onAudioSubscribeStateChanged: (
                 children: [
                   Row(
                     children: [
+                      const Icon(Icons.language, size: 20),
+                      const SizedBox(width: 8),
+                      Expanded(child: Text(_t('Bahasa / Language'))),
+                      DropdownButton<String>(
+                        value: _language,
+                        items: const [
+                          DropdownMenuItem(value: 'id', child: Text('🇮🇩 Indonesia')),
+                          DropdownMenuItem(value: 'en', child: Text('🇬🇧 English')),
+                        ],
+                        onChanged: (value) async {
+                          if (value == null) return;
+                          await _setAppLanguage(value);
+                          setDialogState(() {});
+                        },
+                      ),
+                    ],
+                  ),
+                  const Divider(),
+                  Row(
+                    children: [
                       const Icon(Icons.mic, size: 20),
                       const SizedBox(width: 8),
-                      const Expanded(child: Text('Volume Mikrofon')),
+                      Expanded(child: Text(_t('Volume Mikrofon'))),
                       Text('$micValue%'),
                     ],
                   ),
@@ -3380,7 +3481,7 @@ onAudioSubscribeStateChanged: (
                     children: [
                       const Icon(Icons.volume_up, size: 20),
                       const SizedBox(width: 8),
-                      const Expanded(child: Text('Volume Speaker')),
+                      Expanded(child: Text(_t('Volume Speaker'))),
                       Text('$speakerValue%'),
                     ],
                   ),
@@ -3397,8 +3498,8 @@ onAudioSubscribeStateChanged: (
                     },
                   ),
                   const SizedBox(height: 4),
-                  const Text(
-                    'Pengaturan disimpan otomatis di HP ini.',
+                  Text(
+                    _t('Pengaturan disimpan otomatis di HP ini.'),
                     style: TextStyle(fontSize: 12, color: Colors.grey),
                     textAlign: TextAlign.center,
                   ),
@@ -3407,7 +3508,7 @@ onAudioSubscribeStateChanged: (
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(dialogContext),
-                  child: const Text('Selesai'),
+                  child: Text(_t('Selesai')),
                 ),
               ],
             );
@@ -3683,23 +3784,23 @@ void dispose() {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Touring Map'),
+        title: Text(_t('Touring Map')),
         actions: [
   IconButton(
     icon: const Icon(Icons.add_circle_outline),
-    tooltip: 'Buat Touring',
+    tooltip: _t('Buat Touring'),
     onPressed: _showCreateTouringDialog,
   ),
 
   IconButton(
     icon: const Icon(Icons.route),
-    tooltip: 'Atur Rute',
+    tooltip: _t('Atur Rute'),
     onPressed: _showSetRouteDialog,
   ),
 
   IconButton(
     icon: const Icon(Icons.login),
-    tooltip: 'Join Touring',
+    tooltip: _t('Join Touring'),
     onPressed: _showJoinTouringDialog,
   ),
 
@@ -3708,7 +3809,7 @@ void dispose() {
     children: [
       IconButton(
         icon: const Icon(Icons.groups),
-        tooltip: 'Anggota',
+        tooltip: _t('Anggota'),
         onPressed: _showMemberList,
       ),
 
@@ -3740,7 +3841,7 @@ void dispose() {
           ? Icons.two_wheeler
           : Icons.directions_car,
     ),
-    tooltip: 'Ganti Kendaraan',
+    tooltip: _t('Ganti Kendaraan'),
     onPressed: () async {
       setState(() {
         _isMotorMode = !_isMotorMode;
@@ -3757,7 +3858,7 @@ void dispose() {
 
   PopupMenuButton<String>(
     icon: const Icon(Icons.layers),
-    tooltip: 'Map Style',
+    tooltip: _t('Map Style'),
     onSelected: (String key) {
       setState(() {
         _selectedTile = key;
@@ -4018,7 +4119,7 @@ if (_displayMarkerPosition != null)
                             minWidth: 26,
                             minHeight: 26,
                           ),
-                          tooltip: 'Refresh GPS',
+                          tooltip: _t('Refresh GPS'),
                         ),
                         const Spacer(),
                         Icon(
@@ -4058,7 +4159,7 @@ if (_displayMarkerPosition != null)
                             minWidth: 26,
                             minHeight: 26,
                           ),
-                          tooltip: 'Refresh Microphone',
+                          tooltip: _t('Refresh Microphone'),
                         ),
                       ],
                     ),
@@ -4290,7 +4391,7 @@ if (_displayMarkerPosition != null)
                         ),
                         const SizedBox(width: 5),
                         Text(
-                          _isTalking ? 'BICARA' : 'PTT',
+                          _isTalking ? _t('BICARA') : _t('PTT'),
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 10,
@@ -4308,8 +4409,8 @@ if (_displayMarkerPosition != null)
                   child: IconButton(
                     onPressed: _toggleIntercom,
                     tooltip: _isIntercomEnabled
-                        ? 'Matikan Intercom'
-                        : 'Aktifkan Intercom',
+                        ? _t('Matikan Intercom')
+                        : _t('Aktifkan Intercom'),
                     padding: EdgeInsets.zero,
                     style: IconButton.styleFrom(
                       backgroundColor: _isIntercomEnabled
@@ -4337,7 +4438,7 @@ if (_displayMarkerPosition != null)
                   height: 45,
                   child: IconButton(
                     onPressed: _showAudioSettings,
-                    tooltip: 'Pengaturan Audio',
+                    tooltip: _t('Pengaturan Audio'),
                     padding: EdgeInsets.zero,
                     style: IconButton.styleFrom(
                       backgroundColor: Colors.blueGrey.shade800,
@@ -4368,7 +4469,7 @@ if (_displayMarkerPosition != null)
                       size: 20,
                     ),
                     label: Text(
-                      _isTouring ? 'STOP TOURING' : 'START TOURING',
+                      _isTouring ? _t('STOP TOURING') : _t('START TOURING'),
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
