@@ -1545,7 +1545,7 @@ destinationLng:
   Future _startTouring() async {
     if (_activeTouringId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(_t('Buat atau join touring terlebih dahulu.')),
         ),
       );
@@ -2979,8 +2979,8 @@ void _subscribeToTouringRoute(String touringId) {
                         ),
                         const Divider(),
                         if (_groupMembers.isEmpty)
-                          const Padding(
-                            padding: EdgeInsets.all(30),
+                          Padding(
+                            padding: const EdgeInsets.all(30),
                             child: Center(child: Text(_t('Belum ada anggota lain.'))),
                           )
                         else
@@ -3359,10 +3359,7 @@ onAudioSubscribeStateChanged: (
       'Touring dihentikan sementara': 'Tour paused',
       'Touring telah diselesaikan.': 'Tour has been completed.',
       'Anda telah keluar dari touring.': 'You have left the tour.',
-      'Belum Join Touring': 'Not Joined to a Tour',
       'Belum ada anggota lain.': 'There are no other members yet.',
-      'Kode Touring': 'Tour Code',
-      'Kode dan nama harus diisi.': 'Code and name are required.',
       'Kode touring tidak ditemukan.': 'Tour code not found.',
       'Touring ini sudah selesai.': 'This tour has already ended.',
       'Touring Berhasil Dibuat': 'Tour Created Successfully',
@@ -3758,7 +3755,7 @@ if (mounted) {
     if (!_isPttInitialized || _engine == null || _agoraChannelName == null) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             content: Text(_t('Masuk ke grup touring dan tunggu audio terhubung terlebih dahulu.')),
           ),
         );
