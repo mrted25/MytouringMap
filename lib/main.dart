@@ -1405,7 +1405,7 @@ debugPrint('HEIGIT DURATION: $durationMinutes min');
 
     final options = <RouteOption>[
       RouteOption(
-        label: 'Rute tercepat',
+        label: _t('Rute tercepat'),
         points: points,
         distanceKm: distanceKm,
         durationMinutes: durationMinutes,
@@ -1507,9 +1507,9 @@ destinationLng:
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Rute HeiGIT berhasil: '
+            '${_t('Rute HeiGIT berhasil:')} '
             '${distanceKm.toStringAsFixed(1)} km • '
-            '${durationMinutes.round()} menit',
+            '${durationMinutes.round()} ${_t('menit')}',
           ),
           duration:
               const Duration(seconds: 3),
@@ -1523,7 +1523,7 @@ destinationLng:
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('HeiGIT gagal:\n$e'),
+          content: Text('${_t('Rute HeiGIT gagal:')}\n$e'),
           duration: const Duration(seconds: 6),
         ),
       );
@@ -1879,8 +1879,8 @@ await WakelockPlus.enable();
                   Expanded(
                     child: Text(
                       target == 'start'
-                          ? 'Cari Titik Kumpul'
-                          : 'Cari Destinasi',
+                          ? _t('Cari Titik Kumpul')
+                          : _t('Cari Destinasi'),
                     ),
                   ),
                 ],
@@ -1896,7 +1896,7 @@ await WakelockPlus.enable();
                       textInputAction: TextInputAction.search,
                       onSubmitted: (_) => doSearch(),
                       decoration: InputDecoration(
-                        hintText: 'Contoh: Indomaret Cibinong',
+                        hintText: _t('Contoh: Indomaret Cibinong'),
                         prefixIcon: const Icon(Icons.search),
                         suffixIcon: IconButton(
                           onPressed: isSearching ? null : doSearch,
@@ -1915,7 +1915,7 @@ await WakelockPlus.enable();
                       const Expanded(
                         child: Center(
                           child: Text(
-                            'Ketik nama tempat lalu tekan cari.',
+                            _t('Ketik nama tempat lalu tekan cari.'),,
                             textAlign: TextAlign.center,
                           ),
                         ),
@@ -1988,7 +1988,7 @@ await WakelockPlus.enable();
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Tutup'),
+                  child: Text(_t('Tutup')),
                 ),
               ],
             );
@@ -2009,22 +2009,22 @@ await WakelockPlus.enable();
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: const Text('Atur Rute'),
+          title: Text(_t('Atur Rute')),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 ListTile(
                   leading: const Icon(Icons.location_on, color: Colors.green),
-                  title: const Text(
-                    'Titik Kumpul',
+                  title: Text(
+                    _t('Titik Kumpul'),
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                   subtitle: Text(
                     _titikKumpul != null
                         ? '${_titikKumpul!.latitude.toStringAsFixed(6)}, '
                             '${_titikKumpul!.longitude.toStringAsFixed(6)}'
-                        : 'Belum ditentukan',
+                        : _t('Belum ditentukan'),
                   ),
                   trailing: IconButton(
                     tooltip: _t('Cari tempat'),
@@ -2041,8 +2041,8 @@ await WakelockPlus.enable();
                       _pickingTarget = 'start';
                     });
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Tap map untuk memilih titik kumpul.'),
+                      SnackBar(
+                        content: Text(_t('Tap map untuk memilih titik kumpul.')),
                       ),
                     );
                   },
@@ -2050,15 +2050,15 @@ await WakelockPlus.enable();
                 const Divider(),
                 ListTile(
                   leading: const Icon(Icons.flag, color: Colors.red),
-                  title: const Text(
-                    'Destinasi',
+                  title: Text(
+                    _t('Destinasi'),
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                   subtitle: Text(
                     _destinasi != null
                         ? '${_destinasi!.latitude.toStringAsFixed(6)}, '
                             '${_destinasi!.longitude.toStringAsFixed(6)}'
-                        : 'Belum ditentukan',
+                        : _t('Belum ditentukan'),
                   ),
                   trailing: IconButton(
                     tooltip: _t('Cari tempat'),
@@ -2075,8 +2075,8 @@ await WakelockPlus.enable();
                       _pickingTarget = 'destination';
                     });
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Tap map untuk memilih destinasi.'),
+                      SnackBar(
+                        content: Text(_t('Tap map untuk memilih destinasi.')),
                       ),
                     );
                   },
@@ -2106,8 +2106,8 @@ await WakelockPlus.enable();
                       }
                     },
                     icon: const Icon(Icons.my_location),
-                    label: const Text(
-                      'Gunakan Lokasi Saya sebagai Titik Kumpul',
+                    label: Text(
+                      _t('Gunakan Lokasi Saya sebagai Titik Kumpul'),
                     ),
                   ),
                 ),
@@ -2796,7 +2796,7 @@ void _subscribeToTouringRoute(String touringId) {
 
           _routeOptions = [
             RouteOption(
-              label: 'Rute Captain',
+              label: _t('Rute Captain'),
               points: points,
               distanceKm: distanceKm,
               durationMinutes: durationMinutes,
@@ -3288,6 +3288,24 @@ onAudioSubscribeStateChanged: (
       'Touring Map': 'Touring Map',
       'Buat Touring': 'Create Tour',
       'Atur Rute': 'Set Route',
+      'Titik Kumpul': 'Meeting Point',
+      'Destinasi': 'Destination',
+      'Belum ditentukan': 'Not set',
+      'Tap map untuk memilih titik kumpul.': 'Tap the map to select a meeting point.',
+      'Tap map untuk memilih titik kumpul': 'Tap the map to select a meeting point.',
+      'Tap map untuk memilih destinasi.': 'Tap the map to select a destination.',
+      'Tap map untuk memilih destinasi': 'Tap the map to select a destination.',
+      'Gunakan Lokasi Saya sebagai Titik Kumpul': 'Use My Location as Meeting Point',
+      'Cari Titik Kumpul': 'Search Meeting Point',
+      'Cari Destinasi': 'Search Destination',
+      'Contoh: Indomaret Cibinong': 'Example: Indomaret Cibinong',
+      'Ketik nama tempat lalu tekan cari.': 'Enter a place name, then tap search.',
+      'Tutup': 'Close',
+      'Rute tercepat': 'Fastest Route',
+      'Rute Captain': 'Captain Route',
+      'Rute HeiGIT berhasil:': 'HeiGIT route calculated:',
+      'Rute HeiGIT gagal:': 'HeiGIT route failed:',
+      'menit': 'minutes',
       'Join Touring': 'Join Tour',
       'Nama Touring': 'Tour Name',
       'Contoh: Touring Bogor': 'Example: Bogor Tour',
@@ -4293,8 +4311,8 @@ if (_displayMarkerPosition != null)
                       Expanded(
                         child: Text(
                           _pickingTarget == 'start'
-                              ? 'Tap map untuk memilih titik kumpul'
-                              : 'Tap map untuk memilih destinasi',
+                              ? _t('Tap map untuk memilih titik kumpul')
+                              : _t('Tap map untuk memilih destinasi'),
                           style: const TextStyle(
                             color: Colors.black,
                             fontSize: 11,
