@@ -1915,7 +1915,7 @@ await WakelockPlus.enable();
                       const Expanded(
                         child: Center(
                           child: Text(
-                            _t('Ketik nama tempat lalu tekan cari.'),,
+                            _t('Ketik nama tempat lalu tekan cari.'),
                             textAlign: TextAlign.center,
                           ),
                         ),
